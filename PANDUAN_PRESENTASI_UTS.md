@@ -4,7 +4,7 @@
 **Mata Kuliah:** Pemrograman Framework  
 **Program Studi:** S1 Informatika — Universitas Pancasakti Tegal  
 **Dosen Pengampu:** Gunawan Raharjo, S.Kom., M.KOM.  
-**Mahasiswa:** (Isi Nama Anda)  
+**Mahasiswa:** Andra  
 **NIM:** (Isi NIM Anda)  
 
 ---

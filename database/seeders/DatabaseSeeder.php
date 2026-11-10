@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
         $owner = User::firstOrCreate(
             ['email' => 'owner@smartstock.local'],
             [
-                'name' => 'Budi Santoso (Pemilik Usaha)',
+                'name' => 'Andra (Pemilik Usaha)',
                 'password' => Hash::make('password'),
                 'role' => 'owner',
                 'phone' => '081234567892',

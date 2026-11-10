@@ -56,7 +56,7 @@
     <!-- DEMO INFO / USER STATUS -->
     <div class="flex items-center gap-3">
       <div class="text-right hidden sm:block">
-        <p class="text-xs font-semibold text-slate-800" id="user-name-display">Gunawan (Admin Gudang)</p>
+        <p class="text-xs font-semibold text-slate-800" id="user-name-display">Andra (Admin Gudang)</p>
         <p class="text-[11px] text-emerald-600 flex items-center justify-end gap-1 font-medium">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
         </p>
@@ -838,9 +838,9 @@
 
     function setDemoRole(role) {
       const display = document.getElementById('user-name-display');
-      if (role === 'admin') display.innerText = "Gunawan (Admin Gudang)";
-      else if (role === 'kasir') display.innerText = "Siti (Kasir / Staf)";
-      else if (role === 'owner') display.innerText = "Budi Hartono (Owner)";
+      if (role === 'admin') display.innerText = "Andra (Admin Gudang)";
+      else if (role === 'kasir') display.innerText = "Siti Rahma (Staf Kasir)";
+      else if (role === 'owner') display.innerText = "Andra (Pemilik Usaha)";
       alert('Beralih ke peran: ' + role.toUpperCase());
     }
 
