@@ -35,10 +35,6 @@
                     <span>Rekomendasi Reorder Point (ROP) Otomatis</span>
                 </div>
             </div>
-
-            <div class="text-[11px] text-blue-200 border-t border-white/10 pt-4">
-                Tugas Proyek UTS Pemrograman Framework — Universitas Pancasakti Tegal
-            </div>
         </div>
 
         <!-- Right Form -->

@@ -48,9 +48,6 @@
         <circle cx="25" cy="84" r="5" fill="#FBBF24"/>
         <text x="45" y="88" font-size="12" font-weight="600">Rekomendasi Reorder Point (ROP)</text>
       </g>
-
-      <!-- Footer -->
-      <text x="0" y="480" font-size="11" fill="#93C5FD">Tugas UTS Pemrograman Framework — UPS Tegal</text>
     </g>
 
     <!-- Right Login Form -->
