@@ -1,59 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SmartStock AI — Sistem Manajemen Inventaris Pintar Berbasis Laravel dengan Integrasi Algoritma Linear Regression
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **Tugas Proyek Berbasis Masalah (Problem-Based Project) UTS**  
+> **Mata Kuliah:** Pemrograman Framework  
+> **Program Studi:** S1 Informatika — Fakultas Teknik dan Ilmu Komputer, Universitas Pancasakti Tegal  
+> **Dosen Pengampu:** Gunawan Raharjo, S.Kom., M.KOM.  
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📌 Ringkasan Proyek
+**SmartStock AI** adalah aplikasi web enterprise berbasis **Framework Laravel 12** yang dirancang untuk mengatasi permasalahan nyata pada pengelolaan persediaan barang di sektor UMKM, toko grosir, dan pergudangan lokal. 
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini tidak hanya menyediakan pencatatan transaksi mutasi masuk dan keluar (CRUD), melainkan mengintegrasikan modul kecerdasan buatan (**Artificial Intelligence**) menggunakan **Algoritma Linear Regression (Metode Least Squares)** untuk menganalisis tren historis penjualan, memproyeksikan kebutuhan stok di periode berikutnya, serta menghitung rekomendasi kuantitas pemesanan ulang (*Reorder Point / ROP*) secara proaktif demi mencegah fenomena *Stockout* dan *Overstock*.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🚀 Fitur Utama Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. **Autentikasi & Multi-Role Berbasis Sesi:**
+   - Hak akses pengguna: **Admin Gudang**, **Kasir / Staf**, dan **Pemilik Usaha (*Owner*)**.
+   - Dilengkapi fitur *Quick Role Switcher* untuk kemudahan demonstrasi pengujian.
+2. **Executive & Operations Dashboard:**
+   - 4 Kartu KPI real-time (Total SKU, Valuasi Persediaan HPP Rp, Indikator Kritis, dan Akurasi Model AI $R^2$).
+   - Sistem Peringatan Dini (*Early Warning System*) barang di bawah ambang batas *Safety Stock*.
+3. **Katalog Master Data Barang (CRUD Penuh):**
+   - Manajemen informasi produk, kategori, pemasok (*supplier*), harga beli/jual, stok riil, dan batas kritis.
+   - Filter pencarian instan dan filter kategori/status stok.
+4. **Transaksi Mutasi Stok (ACID Transaction):**
+   - Pencatatan barang masuk (Restock) dan barang keluar (Penjualan).
+   - Menggunakan `DB::transaction` dan `lockForUpdate` untuk mencegah selisih stok (*race condition*).
+   - Validasi *real-time* anti-stok-minus.
+5. **Modul Unggulan AI (Linear Regression Forecasting):**
+   - Perhitungan matematis kuadrat terkecil (*Ordinary Least Squares*):
+     $$\hat{Y} = a + bX$$
+   - Penentuan koefisien kemiringan ($b$), konstanta ($a$), koefisien determinasi ($R^2$), dan *Mean Absolute Error* (MAE).
+   - Rekomendasi kuantitas *Reorder Point* (ROP) otomatis.
+   - Visualisasi grafik interaktif menggunakan **Chart.js**.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🛠️ Arsitektur & Teknologi
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+* **Backend Framework:** Laravel 12 (PHP 8.2+)
+* **Database:** SQLite / MySQL dengan Eloquent ORM & Migrations
+* **Frontend:** Laravel Blade + Tailwind CSS + Chart.js
+* **AI Module:** Custom Service Layer (`app/Services/LinearRegressionService.php`)
+* **Testing:** PHPUnit 11 (Automated Unit Tests)
+* **Design & Mockup:** [Penpot](https://penpot.app) + Live Interactive Prototype (`ui_ux_prototype.html`)
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 💻 Panduan Instalasi & Menjalankan Aplikasi
 
-## Contributing
+1. **Clone / Buka Direktori Proyek:**
+   ```bash
+   cd "d:/tugas framework new"
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. **Setup Konfigurasi Environment:**
+   Pastikan file `.env` sudah ada dan database SQLite terinisialisasi:
+   ```bash
+   php artisan key:generate
+   ```
 
-## Code of Conduct
+3. **Migrasi Database & Seeder Data Historis 8 Minggu:**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. **Jalankan Server Lokal:**
+   ```bash
+   php artisan serve
+   ```
+   Buka peramban di: **`http://127.0.0.1:8000`**
 
-## Security Vulnerabilities
+5. **Menjalankan Pengujian Otomatis (Unit Test):**
+   ```bash
+   php vendor/phpunit/phpunit/phpunit
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 🔑 Akun Demo Pengujian
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Peran | Email | Password |
+|---|---|---|
+| **Admin Gudang** | `admin@smartstock.local` | `password` |
+| **Kasir / Staf** | `staff@smartstock.local` | `password` |
+| **Pemilik Usaha** | `owner@smartstock.local` | `password` |
+
+---
+
+## 📑 Berkas Dokumentasi Tugas
+
+* 📄 [**`DOKUMEN_ANALISIS_SISTEM.md`**](file:///d:/tugas%20framework%20new/DOKUMEN_ANALISIS_SISTEM.md): Analisis Kebutuhan Sistem & Arsitektur AI (Tahap 1)
+* 🎨 [**`DOKUMEN_DESAIN_PENPOT.md`**](file:///d:/tugas%20framework%20new/DOKUMEN_DESAIN_PENPOT.md): Panduan Desain & Style Guide Penpot (Tahap 2)
+* 💻 [**`ui_ux_prototype.html`**](file:///d:/tugas%20framework%20new/ui_ux_prototype.html): High-Fidelity Interactive UI/UX Prototype
+* 🎤 [**`PANDUAN_PRESENTASI_UTS.md`**](file:///d:/tugas%20framework%20new/PANDUAN_PRESENTASI_UTS.md): Panduan Demo 1-on-1 dengan Dosen Pengampu
