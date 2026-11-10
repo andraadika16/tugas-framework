@@ -53,10 +53,5 @@ class DashboardController extends Controller
             'aiHighlight'
         ));
     }
-
-    public function penpot()
-    {
-        return view('penpot.index');
-    }
 }
 

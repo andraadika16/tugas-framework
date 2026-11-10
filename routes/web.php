@@ -34,7 +34,4 @@ Route::middleware('auth')->group(function () {
     // 4. Modul Unggulan AI (Linear Regression Forecasting)
     Route::get('/predictions', [StockPredictionController::class, 'index'])->name('predictions.index');
     Route::get('/api/predictions/{product}', [StockPredictionController::class, 'apiData'])->name('api.predictions');
-
-    // 5. Integrasi Mockup Penpot UI/UX
-    Route::get('/penpot-mockup', [DashboardController::class, 'penpot'])->name('penpot.index');
 });
