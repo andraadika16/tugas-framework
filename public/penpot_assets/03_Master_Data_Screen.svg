@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <!-- App Background -->
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+
+  <!-- TOPBAR -->
+  <rect width="1440" height="64" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="24" y="14" width="36" height="36" rx="10" fill="#2563EB"/>
+  <text x="35" y="38" font-family="sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">AI</text>
+  <text x="70" y="32" font-family="sans-serif" font-size="16" font-weight="800" fill="#0F172A">SmartStock AI</text>
+  <text x="70" y="48" font-family="sans-serif" font-size="10" fill="#64748B">Sistem Inventaris &amp; Prediksi Linear Regression</text>
+
+  <!-- SIDEBAR -->
+  <g transform="translate(0, 64)">
+    <rect width="260" height="836" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="24" y="35" font-family="sans-serif" font-size="10" font-weight="700" fill="#94A3B8" letter-spacing="1">MENU UTAMA</text>
+    <text x="48" y="76" font-family="sans-serif" font-size="13" font-weight="600" fill="#475569">Dashboard</text>
+
+    <!-- Nav Item 2: Master Barang (Active) -->
+    <rect x="12" y="100" width="236" height="42" rx="10" fill="#EFF6FF"/>
+    <rect x="244" y="100" width="4" height="42" rx="2" fill="#2563EB"/>
+    <text x="48" y="126" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB">Master Data Barang</text>
+
+    <text x="48" y="176" font-family="sans-serif" font-size="13" font-weight="600" fill="#475569">Mutasi Masuk &amp; Keluar</text>
+    <text x="48" y="281" font-family="sans-serif" font-size="13" font-weight="600" fill="#4F46E5">Prediksi Stok AI</text>
+  </g>
+
+  <!-- MAIN CONTENT -->
+  <g transform="translate(290, 95)" font-family="sans-serif">
+    <!-- Header with Action -->
+    <text x="0" y="25" font-size="24" font-weight="900" fill="#0F172A">Katalog Master Data Barang</text>
+    <text x="0" y="48" font-size="13" fill="#64748B">Kelola informasi barang, harga, satuan, dan ambang batas stok aman</text>
+
+    <!-- Button "+ Tambah Produk Baru" -->
+    <rect x="920" y="10" width="190" height="42" rx="12" fill="#2563EB"/>
+    <text x="945" y="36" font-size="12" font-weight="700" fill="#FFFFFF">+ Tambah Produk Baru</text>
+
+    <!-- Search & Filter Card -->
+    <g transform="translate(0, 75)">
+      <rect width="1110" height="60" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <!-- Search Input Mock -->
+      <rect x="15" y="11" width="350" height="38" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="45" y="35" font-size="12" fill="#94A3B8">Cari nama barang atau SKU...</text>
+
+      <!-- Category Filter Mock -->
+      <rect x="380" y="11" width="200" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="395" y="35" font-size="12" fill="#334155">Semua Kategori ▾</text>
+
+      <!-- Status Filter Mock -->
+      <rect x="595" y="11" width="200" height="38" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="610" y="35" font-size="12" fill="#334155">Semua Status Stok ▾</text>
+    </g>
+
+    <!-- Master Table -->
+    <g transform="translate(0, 155)">
+      <rect width="1110" height="540" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+      <!-- Table Header -->
+      <rect width="1110" height="44" rx="16" fill="#F8FAFC"/>
+      <rect y="28" width="1110" height="16" fill="#F8FAFC"/>
+      <line x1="0" y1="44" x2="1110" y2="44" stroke="#E2E8F0"/>
+      <text x="24" y="27" font-size="10" font-weight="700" fill="#64748B">SKU</text>
+      <text x="140" y="27" font-size="10" font-weight="700" fill="#64748B">NAMA BARANG</text>
+      <text x="380" y="27" font-size="10" font-weight="700" fill="#64748B">KATEGORI</text>
+      <text x="520" y="27" font-size="10" font-weight="700" fill="#64748B">HARGA BELI</text>
+      <text x="640" y="27" font-size="10" font-weight="700" fill="#64748B">HARGA JUAL</text>
+      <text x="760" y="27" font-size="10" font-weight="700" fill="#64748B">STOK</text>
+      <text x="860" y="27" font-size="10" font-weight="700" fill="#64748B">SAFETY</text>
+      <text x="950" y="27" font-size="10" font-weight="700" fill="#64748B">STATUS</text>
+      <text x="1040" y="27" font-size="10" font-weight="700" fill="#64748B">AKSI</text>
+
+      <!-- Row 1 -->
+      <text x="24" y="80" font-size="12" font-weight="700" fill="#475569">SKU-KPB-01</text>
+      <text x="140" y="78" font-size="13" font-weight="700" fill="#0F172A">Kopi Robusta Guci Tegal 500g</text>
+      <text x="140" y="94" font-size="10" fill="#94A3B8">Supplier: Gudang Kopi Guci</text>
+      <text x="380" y="80" font-size="12" fill="#475569">Bahan Baku &amp; Minuman</text>
+      <text x="520" y="80" font-size="12" fill="#0F172A">Rp 45.000</text>
+      <text x="640" y="80" font-size="12" font-weight="700" fill="#0F172A">Rp 65.000</text>
+      <text x="760" y="80" font-size="13" font-weight="900" fill="#DC2626">8 Pcs</text>
+      <text x="860" y="80" font-size="12" fill="#64748B">15 Pcs</text>
+      <rect x="945" y="65" width="60" height="22" rx="11" fill="#FEF2F2"/>
+      <text x="958" y="80" font-size="10" font-weight="700" fill="#DC2626">Kritis</text>
+      <rect x="1035" y="65" width="30" height="26" rx="8" fill="#EEF2FF"/>
+      <text x="1045" y="82" font-size="12" font-weight="800" fill="#4338CA">Ŷ</text>
+
+      <!-- Row 2 -->
+      <line x1="0" y1="110" x2="1110" y2="110" stroke="#F1F5F9"/>
+      <text x="24" y="145" font-size="12" font-weight="700" fill="#475569">SKU-THP-09</text>
+      <text x="140" y="143" font-size="13" font-weight="700" fill="#0F172A">Tahu Pletok Crispy Pack</text>
+      <text x="140" y="159" font-size="10" fill="#94A3B8">Supplier: Sentra Tahu Adiwerna</text>
+      <text x="380" y="145" font-size="12" fill="#475569">Makanan Khas</text>
+      <text x="520" y="145" font-size="12" fill="#0F172A">Rp 18.000</text>
+      <text x="640" y="145" font-size="12" font-weight="700" fill="#0F172A">Rp 25.000</text>
+      <text x="760" y="145" font-size="13" font-weight="900" fill="#D97706">14 Pack</text>
+      <text x="860" y="145" font-size="12" fill="#64748B">20 Pack</text>
+      <rect x="945" y="130" width="65" height="22" rx="11" fill="#FFFBEB"/>
+      <text x="955" y="145" font-size="10" font-weight="700" fill="#D97706">Restock</text>
+      <rect x="1035" y="130" width="30" height="26" rx="8" fill="#EEF2FF"/>
+      <text x="1045" y="147" font-size="12" font-weight="800" fill="#4338CA">Ŷ</text>
+
+      <!-- Row 3 -->
+      <line x1="0" y1="175" x2="1110" y2="175" stroke="#F1F5F9"/>
+      <text x="24" y="210" font-size="12" font-weight="700" fill="#475569">SKU-KCP-03</text>
+      <text x="140" y="208" font-size="13" font-weight="700" fill="#0F172A">Kecap Asli Khas Tegal 600ml</text>
+      <text x="140" y="224" font-size="10" fill="#94A3B8">Supplier: CV Pangan Nusantara</text>
+      <text x="380" y="210" font-size="12" fill="#475569">Bumbu Dapur</text>
+      <text x="520" y="210" font-size="12" fill="#0F172A">Rp 22.000</text>
+      <text x="640" y="210" font-size="12" font-weight="700" fill="#0F172A">Rp 30.000</text>
+      <text x="760" y="210" font-size="13" font-weight="900" fill="#059669">65 Botol</text>
+      <text x="860" y="210" font-size="12" fill="#64748B">20 Botol</text>
+      <rect x="945" y="195" width="60" height="22" rx="11" fill="#ECFDF5"/>
+      <text x="960" y="210" font-size="10" font-weight="700" fill="#059669">Aman</text>
+      <rect x="1035" y="195" width="30" height="26" rx="8" fill="#EEF2FF"/>
+      <text x="1045" y="212" font-size="12" font-weight="800" fill="#4338CA">Ŷ</text>
+    </g>
+  </g>
+</svg>

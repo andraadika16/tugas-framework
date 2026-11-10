@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="login-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="50%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F1F5F9"/>
+
+  <!-- Centered Card (1000 x 600) -->
+  <g transform="translate(220, 150)" filter="url(#shadow)">
+    <!-- Card Base -->
+    <rect width="1000" height="600" rx="24" fill="#FFFFFF"/>
+
+    <!-- Left Brand Panel (460 x 600) -->
+    <rect width="460" height="600" rx="24" fill="url(#login-grad)"/>
+    <!-- Clip right corners so card base is smooth -->
+    <rect x="440" width="20" height="600" fill="url(#login-grad)"/>
+
+    <!-- Left Panel Content -->
+    <g transform="translate(45, 50)" fill="#FFFFFF" font-family="sans-serif">
+      <!-- Tag -->
+      <rect width="210" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.15"/>
+      <text x="15" y="18" font-size="11" font-weight="600" fill="#E0E7FF">⚡ Laravel 12 • AI Linear Regression</text>
+
+      <!-- Title -->
+      <text x="0" y="90" font-size="28" font-weight="800" fill="#FFFFFF">SmartStock AI</text>
+      <text x="0" y="125" font-size="14" fill="#C7D2FE" width="370">
+        Sistem Inventaris Pintar &amp; Peramalan
+      </text>
+      <text x="0" y="145" font-size="14" fill="#C7D2FE">
+        Kebutuhan Stok Berbasis Least Squares
+      </text>
+
+      <!-- Features -->
+      <g transform="translate(0, 200)">
+        <rect width="370" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.1"/>
+        <circle cx="25" cy="24" r="5" fill="#34D399"/>
+        <text x="45" y="28" font-size="12" font-weight="600">Pencegahan Stockout &amp; Overstock</text>
+
+        <rect y="60" width="370" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.1"/>
+        <circle cx="25" cy="84" r="5" fill="#FBBF24"/>
+        <text x="45" y="88" font-size="12" font-weight="600">Rekomendasi Reorder Point (ROP)</text>
+      </g>
+
+      <!-- Footer -->
+      <text x="0" y="480" font-size="11" fill="#93C5FD">Tugas UTS Pemrograman Framework — UPS Tegal</text>
+    </g>
+
+    <!-- Right Login Form -->
+    <g transform="translate(520, 60)" font-family="sans-serif">
+      <text x="0" y="30" font-size="22" font-weight="800" fill="#0F172A">Masuk ke Sistem</text>
+      <text x="0" y="55" font-size="12" fill="#64748B">Silakan masukkan kredensial atau pilih demo role</text>
+
+      <!-- Email Field -->
+      <text x="0" y="110" font-size="11" font-weight="600" fill="#334155">Alamat Email</text>
+      <rect y="120" width="420" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="15" y="146" font-size="13" fill="#0F172A">admin@smartstock.local</text>
+
+      <!-- Password Field -->
+      <text x="0" y="195" font-size="11" font-weight="600" fill="#334155">Kata Sandi</text>
+      <rect y="205" width="420" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="15" y="233" font-size="14" fill="#0F172A">••••••••</text>
+
+      <!-- Demo Accounts -->
+      <rect y="270" width="420" height="75" rx="12" fill="#F1F5F9" stroke="#E2E8F0"/>
+      <text x="15" y="290" font-size="10" font-weight="700" fill="#64748B" letter-spacing="0.5">SIMULASI LOGIN ROLE:</text>
+      <rect x="15" y="302" width="120" height="30" rx="8" fill="#DBEAFE"/>
+      <text x="40" y="321" font-size="11" font-weight="700" fill="#1D4ED8">Admin Gudang</text>
+      <rect x="145" y="302" width="120" height="30" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="175" y="321" font-size="11" font-weight="600" fill="#475569">Kasir/Staf</text>
+      <rect x="275" y="302" width="120" height="30" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="315" y="321" font-size="11" font-weight="600" fill="#475569">Owner</text>
+
+      <!-- Login Button -->
+      <rect y="375" width="420" height="46" rx="12" fill="#2563EB"/>
+      <text x="170" y="403" font-size="13" font-weight="700" fill="#FFFFFF">Masuk Sekarang</text>
+    </g>
+  </g>
+</svg>

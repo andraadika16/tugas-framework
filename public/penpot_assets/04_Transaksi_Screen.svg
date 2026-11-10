@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <!-- App Background -->
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+
+  <!-- TOPBAR -->
+  <rect width="1440" height="64" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="24" y="14" width="36" height="36" rx="10" fill="#2563EB"/>
+  <text x="35" y="38" font-family="sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">AI</text>
+  <text x="70" y="32" font-family="sans-serif" font-size="16" font-weight="800" fill="#0F172A">SmartStock AI</text>
+  <text x="70" y="48" font-family="sans-serif" font-size="10" fill="#64748B">Sistem Inventaris &amp; Prediksi Linear Regression</text>
+
+  <!-- SIDEBAR -->
+  <g transform="translate(0, 64)">
+    <rect width="260" height="836" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="24" y="35" font-family="sans-serif" font-size="10" font-weight="700" fill="#94A3B8" letter-spacing="1">MENU UTAMA</text>
+    <text x="48" y="76" font-family="sans-serif" font-size="13" font-weight="600" fill="#475569">Dashboard</text>
+    <text x="48" y="126" font-family="sans-serif" font-size="13" font-weight="600" fill="#475569">Master Data Barang</text>
+
+    <!-- Nav Item 3: Transaksi (Active) -->
+    <rect x="12" y="150" width="236" height="42" rx="10" fill="#EFF6FF"/>
+    <rect x="244" y="150" width="4" height="42" rx="2" fill="#2563EB"/>
+    <text x="48" y="176" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563EB">Mutasi Masuk &amp; Keluar</text>
+
+    <text x="48" y="281" font-family="sans-serif" font-size="13" font-weight="600" fill="#4F46E5">Prediksi Stok AI</text>
+  </g>
+
+  <!-- MAIN CONTENT -->
+  <g transform="translate(290, 95)" font-family="sans-serif">
+    <text x="0" y="25" font-size="24" font-weight="900" fill="#0F172A">Pencatatan Transaksi Stok</text>
+    <text x="0" y="48" font-size="13" fill="#64748B">Mutasi barang masuk dari pemasok (restock) dan barang keluar (penjualan)</text>
+
+    <!-- Two Columns Layout -->
+    <g transform="translate(0, 75)">
+      <!-- Left Form Card (720 x 600) -->
+      <rect width="720" height="600" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+      <g transform="translate(30, 30)">
+        <!-- Tab Switcher -->
+        <rect width="660" height="46" rx="12" fill="#F1F5F9"/>
+        <rect width="326" height="40" x="3" y="3" rx="10" fill="#DC2626"/>
+        <text x="100" y="28" font-size="12" font-weight="700" fill="#FFFFFF">- Barang Keluar (Penjualan)</text>
+        <text x="430" y="28" font-size="12" font-weight="700" fill="#475569">+ Barang Masuk (Restock)</text>
+
+        <!-- Product Select -->
+        <text x="0" y="80" font-size="11" font-weight="700" fill="#334155">PILIH PRODUK</text>
+        <rect y="92" width="660" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+        <text x="15" y="118" font-size="13" fill="#0F172A">Kopi Robusta Guci Tegal 500g (Stok Riil: 8 Pcs)</text>
+
+        <!-- Qty & Price -->
+        <g transform="translate(0, 155)">
+          <text x="0" y="0" font-size="11" font-weight="700" fill="#334155">KUANTITAS KELUAR</text>
+          <rect y="10" width="315" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="15" y="36" font-size="13" font-weight="800" fill="#0F172A">5 Pcs</text>
+
+          <text x="345" y="0" font-size="11" font-weight="700" fill="#334155">HARGA JUAL SATUAN</text>
+          <rect x="345" y="10" width="315" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="360" y="36" font-size="13" fill="#0F172A">Rp 65.000</text>
+        </g>
+
+        <!-- Date & Ref -->
+        <g transform="translate(0, 235)">
+          <text x="0" y="0" font-size="11" font-weight="700" fill="#334155">TANGGAL TRANSAKSI</text>
+          <rect y="10" width="315" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="15" y="36" font-size="13" fill="#0F172A">10/11/2026</text>
+
+          <text x="345" y="0" font-size="11" font-weight="700" fill="#334155">NO. NOTA / REFERENSI</text>
+          <rect x="345" y="10" width="315" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+          <text x="360" y="36" font-size="13" fill="#0F172A">INV-20261110-001</text>
+        </g>
+
+        <!-- Live Stock Box -->
+        <g transform="translate(0, 315)">
+          <rect width="660" height="48" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+          <text x="15" y="29" font-size="12" fill="#64748B">Sisa saldo stok fisik setelah transaksi:</text>
+          <text x="560" y="29" font-size="14" font-weight="900" fill="#0F172A">3 Pcs</text>
+        </g>
+
+        <!-- Submit Button -->
+        <rect y="460" width="660" height="46" rx="12" fill="#DC2626"/>
+        <text x="240" y="488" font-size="13" font-weight="700" fill="#FFFFFF">Simpan Transaksi Pengeluaran</text>
+      </g>
+
+      <!-- Right Ledger Column (360 x 600) -->
+      <g transform="translate(750, 0)">
+        <rect width="360" height="600" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <text x="24" y="36" font-size="15" font-weight="800" fill="#0F172A">Riwayat Transaksi Terkini</text>
+
+        <!-- Item 1 -->
+        <g transform="translate(24, 60)">
+          <rect width="312" height="64" rx="12" fill="#F8FAFC" stroke="#F1F5F9"/>
+          <text x="15" y="26" font-size="12" font-weight="700" fill="#0F172A">Kopi Robusta Guci 500g</text>
+          <text x="15" y="45" font-size="10" fill="#94A3B8">10 Nov 2026 • Penjualan</text>
+          <text x="245" y="36" font-size="14" font-weight="900" fill="#DC2626">-4 Pcs</text>
+        </g>
+
+        <!-- Item 2 -->
+        <g transform="translate(24, 135)">
+          <rect width="312" height="64" rx="12" fill="#F8FAFC" stroke="#F1F5F9"/>
+          <text x="15" y="26" font-size="12" font-weight="700" fill="#0F172A">Kecap Asli Khas Tegal</text>
+          <text x="15" y="45" font-size="10" fill="#94A3B8">09 Nov 2026 • Dari Supplier</text>
+          <text x="240" y="36" font-size="14" font-weight="900" fill="#059669">+20 Btl</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

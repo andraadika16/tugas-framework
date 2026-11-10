@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::firstOrCreate(
             ['email' => 'admin@smartstock.local'],
             [
-                'name' => 'Gunawan (Admin Gudang)',
+                'name' => 'Andra (Admin Gudang)',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'phone' => '081234567890',
