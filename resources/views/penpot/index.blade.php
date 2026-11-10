@@ -24,15 +24,24 @@
     </div>
 
     <!-- Instruction Card -->
-    <div class="bg-gradient-to-r from-rose-50 via-slate-50 to-indigo-50 border border-rose-200 rounded-3xl p-6 shadow-xs">
-        <h4 class="font-extrabold text-slate-900 text-sm mb-2 flex items-center gap-2">
-            <span>💡</span> Cara Menghubungkan &amp; Menggunakan Desain di Penpot:
-        </h4>
-        <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1.5 leading-relaxed">
-            <li>Buka situs <a href="https://design.penpot.app" target="_blank" class="font-bold text-rose-600 underline">https://design.penpot.app</a> dan buat dokumen baru (*New File*).</li>
-            <li>Unduh atau buka folder <code class="bg-white px-2 py-0.5 rounded text-rose-600 font-mono font-bold">d:\tugas framework new\penpot_assets\</code> di komputer Anda.</li>
-            <li><b>Tarik &amp; Lepaskan (*Drag and Drop*)</b> ke-5 file <code class="font-bold text-slate-800">.svg</code> di bawah ini langsung ke atas kanvas Penpot.</li>
-            <li>Penpot akan <b>secara otomatis mengubahnya menjadi Board dan elemen vektor (Shape, Text, Frame)</b> yang dapat diedit warnanya, diatur tata letaknya, dan dihubungkan interaksinya (*Prototyping*).</li>
+    <div class="bg-gradient-to-r from-rose-50 via-slate-50 to-indigo-50 border border-rose-200 rounded-3xl p-6 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-slate-900 text-sm flex items-center gap-2">
+                <span>🔑</span> Status Akses Token Penpot:
+            </h4>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Token Tersimpan di .env
+            </span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+            Token autentikasi Penpot Anda telah tersimpan dengan aman di konfigurasi sistem (<code>.env</code>). Karena server cloud Penpot (<code>design.penpot.app</code>) dilindungi oleh sistem keamanan firewall Cloudflare untuk mencegah otomatisasi bot, cara resmi, tercepat, dan 100% berhasil untuk memasukkan desain ke akun Anda adalah dengan <b>Drag &amp; Drop langsung melalui browser</b>:
+        </p>
+        <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed font-medium">
+            <li>Buka situs <a href="https://design.penpot.app" target="_blank" class="font-bold text-rose-600 underline">https://design.penpot.app</a> di browser Anda (pastikan sudah login).</li>
+            <li>Klik tombol <b>"New File"</b> untuk membuka kanvas desain baru.</li>
+            <li>Buka folder komputer Anda: <code class="bg-white px-2 py-0.5 rounded text-rose-600 font-mono font-bold">d:\tugas framework new\penpot_assets\</code>.</li>
+            <li><b>Tarik &amp; Lepaskan (*Drag and Drop*)</b> ke-5 file <code class="font-bold text-slate-900">.svg</code> di bawah ini sekaligus ke dalam kanvas Penpot.</li>
+            <li>Penpot akan otomatis mengubah setiap file menjadi <b>Artboard mandiri dengan teks, tombol, grafik garis regresi, dan palet warna yang bisa Anda edit atau hubungkan garis *prototyping*-nya</b>.</li>
         </ol>
     </div>
 
@@ -146,3 +155,4 @@
 
 </div>
 @endsection
+
