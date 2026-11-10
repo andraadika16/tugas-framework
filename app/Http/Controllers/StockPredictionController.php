@@ -32,3 +32,4 @@ class StockPredictionController extends Controller
         return response()->json($prediction);
     }
 }
+

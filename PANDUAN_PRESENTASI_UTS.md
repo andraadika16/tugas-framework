@@ -94,3 +94,4 @@ Gunakan urutan 5 langkah berikut saat mempresentasikan aplikasi kepada dosen pen
 
 * **T: Bagaimana cara mencegah selisih stok jika ada dua transaksi bersamaan?**  
   *J:* Setiap mutasi keluar/masuk dibungkus dalam `DB::transaction()` dengan teknik penguncian baris `Product::lockForUpdate()` untuk menjamin kepatuhan ACID (*Atomicity, Consistency, Isolation, Durability*).
+

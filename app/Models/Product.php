@@ -87,3 +87,4 @@ class Product extends Model
         return (float) ($this->purchase_price * $this->stock);
     }
 }
+

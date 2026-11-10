@@ -54,3 +54,4 @@ class DashboardController extends Controller
         ));
     }
 }
+

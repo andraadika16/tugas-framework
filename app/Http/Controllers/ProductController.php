@@ -97,3 +97,4 @@ class ProductController extends Controller
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus dari sistem.');
     }
 }
+

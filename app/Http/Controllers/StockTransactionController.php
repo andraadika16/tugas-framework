@@ -105,3 +105,4 @@ class StockTransactionController extends Controller
         return redirect()->route('transactions.index')->with('success', 'Transaksi pengeluaran barang berhasil dicatat. Stok barang diperbarui.');
     }
 }
+

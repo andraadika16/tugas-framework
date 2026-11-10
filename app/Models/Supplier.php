@@ -28,3 +28,4 @@ class Supplier extends Model
         return $this->hasMany(StockIn::class);
     }
 }
+

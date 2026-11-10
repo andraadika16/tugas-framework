@@ -41,3 +41,4 @@ class StockOut extends Model
         return (float) ($this->quantity * $this->selling_price);
     }
 }
+

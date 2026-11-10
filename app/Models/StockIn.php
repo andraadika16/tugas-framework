@@ -47,3 +47,4 @@ class StockIn extends Model
         return (float) ($this->quantity * $this->purchase_price);
     }
 }
+
