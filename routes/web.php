@@ -33,5 +33,6 @@ Route::middleware('auth')->group(function () {
 
     // 4. Modul Unggulan AI (Linear Regression Forecasting)
     Route::get('/predictions', [StockPredictionController::class, 'index'])->name('predictions.index');
+    Route::post('/predictions/{product}/generate-history', [StockPredictionController::class, 'generateHistory'])->name('predictions.generateHistory');
     Route::get('/api/predictions/{product}', [StockPredictionController::class, 'apiData'])->name('api.predictions');
 });

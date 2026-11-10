@@ -31,5 +31,13 @@ class StockPredictionController extends Controller
 
         return response()->json($prediction);
     }
+
+    public function generateHistory(Product $product, LinearRegressionService $aiService)
+    {
+        $aiService->generateDefaultSalesHistory($product->id, 8);
+
+        return redirect()->route('predictions.index', ['product_id' => $product->id])
+            ->with('success', "Riwayat data penjualan 8 minggu untuk {$product->name} berhasil digenerate!");
+    }
 }
 

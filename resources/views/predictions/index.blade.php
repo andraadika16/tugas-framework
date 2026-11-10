@@ -15,22 +15,33 @@
             <p class="text-xs text-slate-500">Peramalan deret waktu permintaan persediaan menggunakan metode kuadrat terkecil (Least Squares)</p>
         </div>
 
-        <!-- Filter Selector Form -->
-        <form action="{{ route('predictions.index') }}" method="GET" class="flex items-center gap-2">
-            <select name="product_id" onchange="this.form.submit()" class="text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                @foreach($products as $p)
-                    <option value="{{ $p->id }}" {{ $selectedProduct && $selectedProduct->id == $p->id ? 'selected' : '' }}>
-                        {{ $p->name }} (Stok: {{ $p->stock }} {{ $p->unit }})
-                    </option>
-                @endforeach
-            </select>
+        <div class="flex flex-wrap items-center gap-2">
+            <!-- Filter Selector Form -->
+            <form action="{{ route('predictions.index') }}" method="GET" class="flex items-center gap-2">
+                <select name="product_id" onchange="this.form.submit()" class="text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    @foreach($products as $p)
+                        <option value="{{ $p->id }}" {{ $selectedProduct && $selectedProduct->id == $p->id ? 'selected' : '' }}>
+                            {{ $p->name }} (Stok: {{ $p->stock }} {{ $p->unit }})
+                        </option>
+                    @endforeach
+                </select>
 
-            <select name="periods" onchange="this.form.submit()" class="text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 focus:outline-none">
-                <option value="4" {{ request('periods') == 4 ? 'selected' : '' }}>4 Minggu</option>
-                <option value="8" {{ request('periods', 8) == 8 ? 'selected' : '' }}>8 Minggu</option>
-                <option value="12" {{ request('periods') == 12 ? 'selected' : '' }}>12 Minggu</option>
-            </select>
-        </form>
+                <select name="periods" onchange="this.form.submit()" class="text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 focus:outline-none">
+                    <option value="4" {{ request('periods') == 4 ? 'selected' : '' }}>4 Minggu</option>
+                    <option value="8" {{ request('periods', 8) == 8 ? 'selected' : '' }}>8 Minggu</option>
+                    <option value="12" {{ request('periods') == 12 ? 'selected' : '' }}>12 Minggu</option>
+                </select>
+            </form>
+
+            @if($selectedProduct)
+            <form action="{{ route('predictions.generateHistory', $selectedProduct->id) }}" method="POST">
+                @csrf
+                <button type="submit" title="Generate ulang data penjualan untuk menguji kurva AI" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition border border-indigo-200">
+                    <span>⚡ Simulasikan Tren Penjualan</span>
+                </button>
+            </form>
+            @endif
+        </div>
     </div>
 
     @if($prediction)
