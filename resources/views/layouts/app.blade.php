@@ -18,6 +18,11 @@
         .badge-safe { background-color: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
         .badge-warning { background-color: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
         .badge-danger { background-color: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+        @media print {
+            header, aside, .no-print, form button, .print-hide { display: none !important; }
+            body, main { background: #FFFFFF !important; padding: 0 !important; margin: 0 !important; }
+            .shadow-xs, .shadow-md, .shadow-sm { box-shadow: none !important; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
