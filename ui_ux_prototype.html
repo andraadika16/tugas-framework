@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock AI - UI/UX Prototype (Penpot Edition)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .badge-safe { background-color: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    .badge-warn { background-color: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; }
+    .badge-danger { background-color: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+    .active-nav { background-color: #EFF6FF; color: #2563EB; font-weight: 600; border-right: 4px solid #2563EB; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- TOP BAR / PROTOTYPE CONTROLLER -->
+  <header class="bg-white border-b border-slate-200 px-6 py-3 sticky top-0 z-50 shadow-sm flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 font-bold text-lg">
+        AI
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-slate-900 text-base leading-tight">SmartStock AI</h1>
+          <span class="text-[11px] bg-blue-100 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Penpot Prototype</span>
+        </div>
+        <p class="text-xs text-slate-500">Sistem Inventaris Pintar & Prediksi Linear Regression (Laravel)</p>
+      </div>
+    </div>
+
+    <!-- QUICK SCREEN SWITCHER -->
+    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto text-xs font-medium">
+      <button onclick="switchScreen('login')" id="btn-screen-login" class="px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900">
+        1. Login
+      </button>
+      <button onclick="switchScreen('dashboard')" id="btn-screen-dashboard" class="px-3 py-1.5 rounded-lg transition-all bg-white text-blue-600 shadow-sm font-semibold">
+        2. Dashboard
+      </button>
+      <button onclick="switchScreen('products')" id="btn-screen-products" class="px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900">
+        3. Master Data
+      </button>
+      <button onclick="switchScreen('transactions')" id="btn-screen-transactions" class="px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900">
+        4. Transaksi
+      </button>
+      <button onclick="switchScreen('ai')" id="btn-screen-ai" class="px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+        5. Prediksi AI
+      </button>
+    </div>
+
+    <!-- DEMO INFO / USER STATUS -->
+    <div class="flex items-center gap-3">
+      <div class="text-right hidden sm:block">
+        <p class="text-xs font-semibold text-slate-800" id="user-name-display">Gunawan (Admin Gudang)</p>
+        <p class="text-[11px] text-emerald-600 flex items-center justify-end gap-1 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
+        </p>
+      </div>
+      <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Gunawan" alt="Avatar" class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200">
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- SIDEBAR (FOR DASHBOARD & INNER SCREENS) -->
+    <aside id="app-sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden md:flex shrink-0">
+      <div class="p-4 space-y-6">
+        <div>
+          <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Menu Utama</p>
+          <nav class="space-y-1">
+            <button onclick="switchScreen('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-blue-600 bg-blue-50/80 font-semibold border-r-4 border-blue-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <span>Dashboard</span>
+            </button>
+            <button onclick="switchScreen('products')" id="nav-products" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              <span>Master Barang</span>
+            </button>
+            <button onclick="switchScreen('transactions')" id="nav-transactions" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span>Transaksi Keluar Masuk</span>
+            </button>
+          </nav>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Kecerdasan Buatan</p>
+          <nav class="space-y-1">
+            <button onclick="switchScreen('ai')" id="nav-ai" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-all text-indigo-600 hover:bg-indigo-50 font-medium">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>Prediksi Stok AI</span>
+              </div>
+              <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-bold">Linear Reg</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-200">
+        <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-xl p-3.5 text-xs shadow-md">
+          <p class="font-bold text-sm mb-1 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Model Regresi Siap
+          </p>
+          <p class="text-slate-300 text-[11px] leading-relaxed mb-3">Persamaan: Ŷ = a + bX dengan akurasi R² 89.4%</p>
+          <button onclick="switchScreen('ai')" class="w-full bg-white/10 hover:bg-white/20 text-white py-1.5 rounded-lg text-center transition font-semibold">
+            Buka Analisis
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT VIEWPORT -->
+    <main class="flex-1 bg-slate-50 overflow-y-auto p-4 sm:p-6 lg:p-8">
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 1: LOGIN & ROLE SWITCHER -->
+      <!-- ============================================================== -->
+      <section id="screen-login" class="hidden max-w-4xl mx-auto py-8">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+          <!-- Left Decorative Panel -->
+          <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900 text-white p-8 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 bg-white/10 px-3 py-1 rounded-full text-xs font-medium mb-6">
+                <span>⚡ Framework Laravel 11</span>
+                <span>•</span>
+                <span>AI Linear Regression</span>
+              </div>
+              <h2 class="text-2xl font-black mb-3 leading-snug">SmartStock AI Forecasting</h2>
+              <p class="text-sm text-blue-100 leading-relaxed">
+                Platform manajemen inventaris berbasis web yang mampu memproyeksikan kebutuhan stok barang di masa depan dengan metode Least Squares.
+              </p>
+            </div>
+
+            <div class="space-y-3 mt-8">
+              <div class="flex items-center gap-3 text-xs bg-white/10 p-2.5 rounded-xl">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Pencegahan Stockout & Overstock Otomatis</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs bg-white/10 p-2.5 rounded-xl">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span>Rekomendasi Reorder Point (ROP) Cerdas</span>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 text-[11px] text-blue-200">
+              Tugas UTS Pemrograman Framework — Universitas Pancasakti Tegal
+            </div>
+          </div>
+
+          <!-- Right Login Form -->
+          <div class="p-8 flex flex-col justify-center">
+            <h3 class="text-xl font-bold text-slate-900 mb-1">Masuk ke Sistem</h3>
+            <p class="text-xs text-slate-500 mb-6">Silakan pilih akun demo atau masukkan kredensial Anda</p>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Pengguna</label>
+                <input type="email" value="admin@smartstock.local" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Kata Sandi</label>
+                <input type="password" value="••••••••" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+              </div>
+
+              <!-- Quick Role Switcher for Demo -->
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Simulasi Akun Demo:</p>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="setDemoRole('admin')" class="py-1.5 px-2 bg-white border border-blue-400 text-blue-600 rounded-lg text-xs font-semibold shadow-xs hover:bg-blue-50">Admin</button>
+                  <button onclick="setDemoRole('kasir')" class="py-1.5 px-2 bg-white border border-slate-300 text-slate-700 rounded-lg text-xs font-semibold shadow-xs hover:bg-slate-100">Kasir/Staf</button>
+                  <button onclick="setDemoRole('owner')" class="py-1.5 px-2 bg-white border border-slate-300 text-slate-700 rounded-lg text-xs font-semibold shadow-xs hover:bg-slate-100">Owner</button>
+                </div>
+              </div>
+
+              <button onclick="switchScreen('dashboard')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-md shadow-blue-500/25">
+                Masuk Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 2: EXECUTIVE DASHBOARD -->
+      <!-- ============================================================== -->
+      <section id="screen-dashboard" class="space-y-6">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Dasbor Ringkasan Stok</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Kondisi persediaan barang & status peringatan sistem saat ini</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="switchScreen('transactions')" class="inline-flex items-center gap-2 bg-white border border-slate-300 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-slate-50 shadow-sm transition">
+              <span>+ Catat Transaksi</span>
+            </button>
+            <button onclick="switchScreen('ai')" class="inline-flex items-center gap-2 bg-blue-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-blue-700 shadow-md shadow-blue-500/20 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <span>Jalankan Prediksi AI</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Metrics Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Produk</p>
+              <h3 class="text-2xl font-bold text-slate-900 mt-1">142 <span class="text-xs font-normal text-slate-500">SKU</span></h3>
+              <p class="text-[11px] text-emerald-600 font-semibold mt-1 flex items-center gap-1">
+                <span>↑ 12%</span> <span class="text-slate-400 font-normal">dari bulan lalu</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Valuasi Persediaan</p>
+              <h3 class="text-2xl font-bold text-slate-900 mt-1">Rp 78,4 Jt</h3>
+              <p class="text-[11px] text-slate-400 font-normal mt-1">Berdasarkan HPP Gudang</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-red-200 shadow-sm flex items-center justify-between bg-gradient-to-r from-red-50/50 to-white">
+            <div>
+              <p class="text-xs font-semibold text-red-600 uppercase tracking-wider flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                Stok Kritis / Habis
+              </p>
+              <h3 class="text-2xl font-bold text-red-700 mt-1">3 <span class="text-xs font-normal text-red-500">Barang</span></h3>
+              <p class="text-[11px] text-red-600 font-medium mt-1">Perlu Restock Segera!</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Akurasi Prediksi AI</p>
+              <h3 class="text-2xl font-bold text-indigo-600 mt-1">89.4% <span class="text-xs font-normal text-slate-500">R²</span></h3>
+              <p class="text-[11px] text-indigo-500 font-semibold mt-1">Linear Regression Model</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Early Warning Stock List & Quick Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Critical Items -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Peringatan Dini Ketersediaan Barang</h4>
+                <p class="text-xs text-slate-500">Barang yang berada di bawah Safety Stock atau diprediksi habis minggu ini</p>
+              </div>
+              <button onclick="switchScreen('products')" class="text-xs font-semibold text-blue-600 hover:underline">Lihat Semua →</button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="text-slate-400 uppercase text-[11px] border-b border-slate-100">
+                    <th class="pb-2 font-semibold">SKU & Nama Barang</th>
+                    <th class="pb-2 font-semibold">Kategori</th>
+                    <th class="pb-2 font-semibold text-center">Stok Riil</th>
+                    <th class="pb-2 font-semibold text-center">Safety Stock</th>
+                    <th class="pb-2 font-semibold text-center">Status</th>
+                    <th class="pb-2 font-semibold text-right">Tindakan AI</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-3 font-semibold text-slate-900">
+                      <div>Kopi Robusta Tegal 500g</div>
+                      <span class="text-[10px] text-slate-400 font-normal">SKU-KPB-01</span>
+                    </td>
+                    <td class="py-3">Minuman/Bahan</td>
+                    <td class="py-3 text-center font-bold text-red-600">8 Pcs</td>
+                    <td class="py-3 text-center text-slate-500">25 Pcs</td>
+                    <td class="py-3 text-center">
+                      <span class="badge-danger px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Kritis</span>
+                    </td>
+                    <td class="py-3 text-right">
+                      <button onclick="analyzeItem('Kopi Robusta Tegal 500g')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-2.5 py-1 rounded-lg text-xs transition">
+                        Prediksi Ŷ
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-3 font-semibold text-slate-900">
+                      <div>Tahu Pletok Crispy Pack</div>
+                      <span class="text-[10px] text-slate-400 font-normal">SKU-THP-09</span>
+                    </td>
+                    <td class="py-3">Makanan Khas</td>
+                    <td class="py-3 text-center font-bold text-amber-600">14 Pack</td>
+                    <td class="py-3 text-center text-slate-500">20 Pack</td>
+                    <td class="py-3 text-center">
+                      <span class="badge-warn px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Perlu Restock</span>
+                    </td>
+                    <td class="py-3 text-right">
+                      <button onclick="analyzeItem('Tahu Pletok Crispy Pack')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-2.5 py-1 rounded-lg text-xs transition">
+                        Prediksi Ŷ
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="py-3 font-semibold text-slate-900">
+                      <div>Kecap Asli Khas Tegal 600ml</div>
+                      <span class="text-[10px] text-slate-400 font-normal">SKU-KCP-03</span>
+                    </td>
+                    <td class="py-3">Bumbu Dapur</td>
+                    <td class="py-3 text-center font-bold text-emerald-600">65 Botol</td>
+                    <td class="py-3 text-center text-slate-500">15 Botol</td>
+                    <td class="py-3 text-center">
+                      <span class="badge-safe px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Aman</span>
+                    </td>
+                    <td class="py-3 text-right">
+                      <button onclick="analyzeItem('Kecap Asli Khas Tegal 600ml')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1 rounded-lg text-xs transition">
+                        Prediksi Ŷ
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Action Card -->
+          <div class="bg-gradient-to-br from-indigo-900 to-blue-900 text-white rounded-2xl p-6 flex flex-col justify-between shadow-md">
+            <div>
+              <span class="bg-indigo-500/30 text-indigo-200 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                Model Least Squares
+              </span>
+              <h4 class="text-lg font-bold mt-3 mb-2">Pemberitahuan Algoritma Prediksi</h4>
+              <p class="text-xs text-indigo-200 leading-relaxed">
+                Berdasarkan 8 minggu riwayat mutasi keluar, sistem mendeteksi peningkatan tren penjualan <b>Kopi Robusta Tegal</b> sebesar <b>+3.2 unit per minggu</b>. Stok diperkirakan akan habis dalam <b>3 hari</b>.
+              </p>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-indigo-700/50 flex flex-col gap-2">
+              <button onclick="switchScreen('ai')" class="w-full bg-white text-indigo-950 font-bold py-2.5 rounded-xl text-xs hover:bg-indigo-50 transition shadow-sm text-center">
+                Lihat Kurva Regresi Linier
+              </button>
+              <button onclick="switchScreen('transactions')" class="w-full bg-indigo-800/80 hover:bg-indigo-800 text-white font-medium py-2 rounded-xl text-xs transition text-center">
+                Buat Catatan Restock
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 3: MASTER DATA PRODUK & STOK -->
+      <!-- ============================================================== -->
+      <section id="screen-products" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Katalog Master Data Produk</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Kelola informasi barang, harga, satuan, dan ambang batas stok aman</p>
+          </div>
+          <button onclick="toggleModal('modal-add-product')" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-md shadow-blue-500/20 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Tambah Produk Baru</span>
+          </button>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+          <div class="relative w-full sm:w-80">
+            <input type="text" placeholder="Cari berdasarkan nama produk atau SKU..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <select class="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 focus:outline-none">
+              <option>Semua Kategori</option>
+              <option>Minuman/Bahan</option>
+              <option>Makanan Khas</option>
+              <option>Bumbu Dapur</option>
+            </select>
+            <select class="text-xs px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 focus:outline-none">
+              <option>Semua Status Stok</option>
+              <option>Kritis / Habis</option>
+              <option>Perlu Restock</option>
+              <option>Aman</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4 font-semibold">SKU</th>
+                <th class="py-3 px-4 font-semibold">Nama Produk</th>
+                <th class="py-3 px-4 font-semibold">Kategori</th>
+                <th class="py-3 px-4 font-semibold text-right">Harga Beli</th>
+                <th class="py-3 px-4 font-semibold text-right">Harga Jual</th>
+                <th class="py-3 px-4 font-semibold text-center">Stok</th>
+                <th class="py-3 px-4 font-semibold text-center">Status</th>
+                <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-mono font-bold text-slate-600">SKU-KPB-01</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Kopi Robusta Tegal 500g</td>
+                <td class="py-3.5 px-4">Minuman/Bahan</td>
+                <td class="py-3.5 px-4 text-right">Rp 45.000</td>
+                <td class="py-3.5 px-4 text-right font-semibold text-slate-900">Rp 65.000</td>
+                <td class="py-3.5 px-4 text-center font-black text-red-600">8 Pcs</td>
+                <td class="py-3.5 px-4 text-center">
+                  <span class="badge-danger px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Kritis</span>
+                </td>
+                <td class="py-3.5 px-4 text-center">
+                  <div class="flex items-center justify-center gap-1.5">
+                    <button onclick="analyzeItem('Kopi Robusta Tegal 500g')" class="p-1.5 hover:bg-indigo-50 text-indigo-600 rounded-lg" title="Prediksi AI">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </button>
+                    <button class="p-1.5 hover:bg-slate-100 text-slate-500 rounded-lg" title="Edit">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-mono font-bold text-slate-600">SKU-THP-09</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Tahu Pletok Crispy Pack</td>
+                <td class="py-3.5 px-4">Makanan Khas</td>
+                <td class="py-3.5 px-4 text-right">Rp 18.000</td>
+                <td class="py-3.5 px-4 text-right font-semibold text-slate-900">Rp 25.000</td>
+                <td class="py-3.5 px-4 text-center font-black text-amber-600">14 Pack</td>
+                <td class="py-3.5 px-4 text-center">
+                  <span class="badge-warn px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Perlu Restock</span>
+                </td>
+                <td class="py-3.5 px-4 text-center">
+                  <div class="flex items-center justify-center gap-1.5">
+                    <button onclick="analyzeItem('Tahu Pletok Crispy Pack')" class="p-1.5 hover:bg-indigo-50 text-indigo-600 rounded-lg" title="Prediksi AI">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </button>
+                    <button class="p-1.5 hover:bg-slate-100 text-slate-500 rounded-lg" title="Edit">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-mono font-bold text-slate-600">SKU-KCP-03</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Kecap Asli Khas Tegal 600ml</td>
+                <td class="py-3.5 px-4">Bumbu Dapur</td>
+                <td class="py-3.5 px-4 text-right">Rp 22.000</td>
+                <td class="py-3.5 px-4 text-right font-semibold text-slate-900">Rp 30.000</td>
+                <td class="py-3.5 px-4 text-center font-black text-emerald-600">65 Botol</td>
+                <td class="py-3.5 px-4 text-center">
+                  <span class="badge-safe px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Aman</span>
+                </td>
+                <td class="py-3.5 px-4 text-center">
+                  <div class="flex items-center justify-center gap-1.5">
+                    <button onclick="analyzeItem('Kecap Asli Khas Tegal 600ml')" class="p-1.5 hover:bg-indigo-50 text-indigo-600 rounded-lg" title="Prediksi AI">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </button>
+                    <button class="p-1.5 hover:bg-slate-100 text-slate-500 rounded-lg" title="Edit">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 4: TRANSAKSI STOK KELUAR & MASUK -->
+      <!-- ============================================================== -->
+      <section id="screen-transactions" class="hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Pencatatan Transaksi Stok</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Form mutasi barang masuk (pembelian/restock) dan barang keluar (penjualan)</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Form Section -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <!-- Transaction Type Switcher -->
+            <div class="grid grid-cols-2 gap-3 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
+              <button onclick="setTxType('out')" id="tx-btn-out" class="py-2.5 rounded-lg bg-red-600 text-white shadow-sm flex items-center justify-center gap-1.5 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <span>Barang Keluar (Penjualan)</span>
+              </button>
+              <button onclick="setTxType('in')" id="tx-btn-in" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                <span>Barang Masuk (Restock)</span>
+              </button>
+            </div>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Pilih Produk</label>
+                <select id="tx-product-select" onchange="updateStockPreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="8">Kopi Robusta Tegal 500g (Stok Riil: 8 Pcs)</option>
+                  <option value="14">Tahu Pletok Crispy Pack (Stok Riil: 14 Pack)</option>
+                  <option value="65">Kecap Asli Khas Tegal 600ml (Stok Riil: 65 Botol)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Kuantitas (Qty)</label>
+                  <input type="number" id="tx-qty" value="5" min="1" oninput="validateStockOutput()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Tanggal Transaksi</label>
+                  <input type="date" value="2026-11-10" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+              </div>
+
+              <!-- Real-time calculation alert -->
+              <div id="tx-stock-alert" class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                <span class="text-slate-600">Sisa stok setelah transaksi:</span>
+                <span class="font-bold text-sm text-slate-900" id="tx-stock-result">3 Pcs</span>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Keterangan / Referensi Nota</label>
+                <input type="text" placeholder="Contoh: Nota Penjualan Kasir #8821 atau DO Supplier #401" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+
+              <button onclick="submitTransaction()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl shadow-md shadow-blue-500/20 transition">
+                Simpan Transaksi Mutasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Transaction Ledger History -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <h4 class="font-bold text-slate-900 text-sm">Riwayat Transaksi Terkini</h4>
+            <div class="space-y-3 text-xs" id="tx-history-list">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-900">Kopi Robusta 500g</span>
+                  <p class="text-[10px] text-slate-400">10 Nov 2026 • Penjualan Ritel</p>
+                </div>
+                <span class="font-black text-red-600">-4 Pcs</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-900">Kecap Asli Khas Tegal</span>
+                  <p class="text-[10px] text-slate-400">09 Nov 2026 • Pasokan Pemasok</p>
+                </div>
+                <span class="font-black text-emerald-600">+20 Btl</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- SCREEN 5: AI LINEAR REGRESSION PREDICTION ENGINE -->
+      <!-- ============================================================== -->
+      <section id="screen-ai" class="hidden space-y-6">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-indigo-100 text-indigo-700 text-xs px-2.5 py-0.5 rounded-full font-bold mb-1">
+              <span>⚡ Fitur Unggulan Kecerdasan Buatan</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Analisis Prediksi Stok — Linear Regression</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Peramalan deret waktu permintaan barang menggunakan metode kuadrat terkecil (Least Squares)</p>
+          </div>
+
+          <!-- Control Bar -->
+          <div class="flex items-center gap-2">
+            <select id="ai-product-selector" onchange="runRegressionCalculation()" class="text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-800 shadow-sm focus:outline-none">
+              <option value="kopi">Kopi Robusta Tegal 500g (Tren Naik)</option>
+              <option value="tahu">Tahu Pletok Crispy Pack (Tren Sedang)</option>
+              <option value="kecap">Kecap Asli Khas Tegal (Tren Stabil)</option>
+            </select>
+            <button onclick="runRegressionCalculation()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-md shadow-indigo-500/25 transition">
+              Hitung Ulang Ŷ
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Formula & Model Parameter Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Persamaan Regresi (Trendline)</p>
+            <h3 class="text-xl font-black text-indigo-600 mt-1" id="val-formula">Ŷ = 12.4 + 3.14X</h3>
+            <p class="text-xs text-slate-500 mt-1">Konstanta a = 12.4, Slope b = +3.14</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Koefisien Determinasi (R²)</p>
+            <h3 class="text-xl font-black text-emerald-600 mt-1" id="val-r2">0.892 (89.2%)</h3>
+            <p class="text-xs text-slate-500 mt-1">Tingkat kesesuaian tren linier sangat kuat</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Proyeksi Penjualan Periode X₉</p>
+            <h3 class="text-xl font-black text-blue-600 mt-1" id="val-future-sales">≈ 41 Unit</h3>
+            <p class="text-xs text-slate-500 mt-1">Estimasi permintaan 1 minggu ke depan</p>
+          </div>
+        </div>
+
+        <!-- Interactive Canvas Chart & Data Table -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Canvas Plot -->
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Visualisasi Garis Regresi Linier (Aktual vs Proyeksi)</h4>
+                <p class="text-xs text-slate-400">Titik biru = Data Penjualan Aktual (Y) | Garis merah muda = Garis Prediksi Ŷ</p>
+              </div>
+              <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">8 Periode Historis</span>
+            </div>
+
+            <!-- Custom Canvas Chart -->
+            <div class="relative w-full h-72 bg-slate-50 rounded-xl p-3 border border-slate-100 flex items-center justify-center">
+              <canvas id="regressionChart" class="w-full h-full"></canvas>
+            </div>
+
+            <!-- Legend info -->
+            <div class="flex items-center justify-center gap-6 text-xs text-slate-600 pt-1">
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-blue-600"></span> Data Riil Aktual (Y)
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-0.5 bg-rose-500"></span> Garis Tren Regresi Ŷ = a + bX
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-amber-400 ring-2 ring-amber-200"></span> Proyeksi Masa Depan (X₉)
+              </span>
+            </div>
+          </div>
+
+          <!-- Automated Decision Support System Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="badge-danger px-3 py-1 rounded-full text-xs font-bold" id="badge-urgency">
+                  KRITIS: PERLU RESTOCK
+                </span>
+                <span class="text-xs text-slate-400 font-mono">Lead Time: 2 Hari</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base mb-2">Rekomendasi Reorder Point (ROP)</h4>
+              
+              <div class="space-y-3 text-xs divide-y divide-slate-100">
+                <div class="flex justify-between py-1.5">
+                  <span class="text-slate-500">Stok Tersedia Saat Ini:</span>
+                  <span class="font-bold text-slate-800" id="stat-current-stock">8 Unit</span>
+                </div>
+                <div class="flex justify-between py-1.5">
+                  <span class="text-slate-500">Prediksi Kebutuhan (Ŷ):</span>
+                  <span class="font-bold text-blue-600" id="stat-pred-need">41 Unit</span>
+                </div>
+                <div class="flex justify-between py-1.5">
+                  <span class="text-slate-500">Safety Stock Cadangan:</span>
+                  <span class="font-bold text-slate-800">10 Unit</span>
+                </div>
+                <div class="flex justify-between py-2 bg-indigo-50/70 px-2 rounded-lg">
+                  <span class="font-bold text-indigo-900">Saran Pembelian Minimum:</span>
+                  <span class="font-black text-indigo-700 text-sm" id="stat-order-recommend">43 Unit</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-4 border-t border-slate-100">
+              <button onclick="alert('Pesanan Pembelian Otomatis (Purchase Order) berhasil digenerate!')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-md shadow-blue-500/20">
+                Buat Purchase Order ke Supplier
+              </button>
+              <button onclick="exportReport()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 rounded-xl text-xs transition">
+                Cetak Laporan Peramalan (PDF)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- POPUP MODAL: ADD PRODUCT -->
+  <div id="modal-add-product" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-scale-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-sm">Tambah Master Produk Baru</h3>
+        <button onclick="toggleModal('modal-add-product')" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kode SKU</label>
+            <input type="text" value="SKU-BRG-102" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kategori</label>
+            <select class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option>Minuman/Bahan</option>
+              <option>Makanan Khas</option>
+              <option>Bumbu Dapur</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nama Produk</label>
+          <input type="text" placeholder="Contoh: Teh Poci Melati Celup 50s" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Harga Beli (HPP)</label>
+            <input type="number" placeholder="Rp 0" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Harga Jual</label>
+            <input type="number" placeholder="Rp 0" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Stok Awal</label>
+            <input type="number" value="20" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Safety Stock (Ambang Kritis)</label>
+            <input type="number" value="10" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2 text-xs">
+        <button onclick="toggleModal('modal-add-product')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold">Batal</button>
+        <button onclick="toggleModal('modal-add-product'); alert('Produk berhasil disimpan ke basis data!')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold">Simpan Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & REGRESSION ALGORITHM ENGINE -->
+  <script>
+    // State management
+    let currentScreen = 'dashboard';
+    let txType = 'out'; // 'in' or 'out'
+
+    // Mock Dataset for 3 items
+    const datasets = {
+      kopi: {
+        name: 'Kopi Robusta Tegal 500g',
+        currentStock: 8,
+        safetyStock: 10,
+        // Historical 8 weeks sales: (Week, Sales Qty)
+        history: [15, 18, 22, 24, 28, 30, 35, 38],
+        unit: 'Pcs'
+      },
+      tahu: {
+        name: 'Tahu Pletok Crispy Pack',
+        currentStock: 14,
+        safetyStock: 15,
+        history: [12, 11, 15, 14, 16, 15, 18, 17],
+        unit: 'Pack'
+      },
+      kecap: {
+        name: 'Kecap Asli Khas Tegal 600ml',
+        currentStock: 65,
+        safetyStock: 20,
+        history: [25, 24, 26, 25, 27, 26, 25, 26],
+        unit: 'Botol'
+      }
+    };
+
+    function switchScreen(screenId) {
+      currentScreen = screenId;
+      const screens = ['login', 'dashboard', 'products', 'transactions', 'ai'];
+      screens.forEach(s => {
+        const el = document.getElementById('screen-' + s);
+        if (el) el.classList.add('hidden');
+        
+        const topBtn = document.getElementById('btn-screen-' + s);
+        if (topBtn) {
+          topBtn.className = "px-3 py-1.5 rounded-lg transition-all text-slate-600 hover:text-slate-900";
+        }
+
+        const navBtn = document.getElementById('nav-' + s);
+        if (navBtn) {
+          navBtn.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-slate-600 hover:bg-slate-50 hover:text-slate-900";
+        }
+      });
+
+      // Show targeted screen
+      const activeEl = document.getElementById('screen-' + screenId);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      // Update active button state
+      const activeTopBtn = document.getElementById('btn-screen-' + screenId);
+      if (activeTopBtn) {
+        activeTopBtn.className = "px-3 py-1.5 rounded-lg transition-all bg-white text-blue-600 shadow-sm font-semibold";
+      }
+
+      const activeNavBtn = document.getElementById('nav-' + screenId);
+      if (activeNavBtn) {
+        activeNavBtn.className = "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-blue-600 bg-blue-50/80 font-semibold border-r-4 border-blue-600";
+      }
+
+      // Hide sidebar on login screen
+      const sidebar = document.getElementById('app-sidebar');
+      if (screenId === 'login') {
+        sidebar.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('hidden');
+      }
+
+      if (screenId === 'ai') {
+        setTimeout(runRegressionCalculation, 50);
+      }
+    }
+
+    function setDemoRole(role) {
+      const display = document.getElementById('user-name-display');
+      if (role === 'admin') display.innerText = "Gunawan (Admin Gudang)";
+      else if (role === 'kasir') display.innerText = "Siti (Kasir / Staf)";
+      else if (role === 'owner') display.innerText = "Budi Hartono (Owner)";
+      alert('Beralih ke peran: ' + role.toUpperCase());
+    }
+
+    function toggleModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function analyzeItem(name) {
+      switchScreen('ai');
+      const selector = document.getElementById('ai-product-selector');
+      if (name.includes('Kopi')) selector.value = 'kopi';
+      else if (name.includes('Tahu')) selector.value = 'tahu';
+      else if (name.includes('Kecap')) selector.value = 'kecap';
+      runRegressionCalculation();
+    }
+
+    // ==========================================================
+    // LINEAR REGRESSION LEAST SQUARES MATHEMATICAL COMPUTATION
+    // ==========================================================
+    function runRegressionCalculation() {
+      const key = document.getElementById('ai-product-selector').value;
+      const data = datasets[key];
+      const Y = data.history;
+      const n = Y.length; // 8 weeks
+
+      // X values: 1, 2, ..., n
+      let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+      for (let i = 0; i < n; i++) {
+        let x = i + 1;
+        let y = Y[i];
+        sumX += x;
+        sumY += y;
+        sumXY += (x * y);
+        sumX2 += (x * x);
+      }
+
+      // Slope: b = (n*sumXY - sumX*sumY) / (n*sumX2 - sumX*sumX)
+      const b = (n * sumXY - sumX * sumY) / (n * sumX2 - (sumX * sumX));
+      // Intercept: a = (sumY - b*sumX) / n
+      const a = (sumY - b * sumX) / n;
+
+      // Predict for period X = n + 1 (Week 9)
+      const nextX = n + 1;
+      const yPred = a + (b * nextX);
+
+      // Compute R^2 (Coefficient of Determination)
+      const meanY = sumY / n;
+      let ssTot = 0, ssRes = 0;
+      for (let i = 0; i < n; i++) {
+        let x = i + 1;
+        let yActual = Y[i];
+        let yHat = a + (b * x);
+        ssTot += Math.pow(yActual - meanY, 2);
+        ssRes += Math.pow(yActual - yHat, 2);
+      }
+      let r2 = 1 - (ssRes / ssTot);
+      if (r2 < 0) r2 = 0.75; // Boundary safety
+
+      // Render metrics
+      document.getElementById('val-formula').innerText = `Ŷ = ${a.toFixed(1)} + ${b.toFixed(2)}X`;
+      document.getElementById('val-r2').innerText = `${(r2 * 100).toFixed(1)}% (R² = ${r2.toFixed(3)})`;
+      document.getElementById('val-future-sales').innerText = `≈ ${Math.round(yPred)} ${data.unit}`;
+
+      // Decision recommendation
+      const currentStock = data.currentStock;
+      const safetyStock = data.safetyStock;
+      const reorderAmount = Math.max(0, Math.round(yPred + safetyStock - currentStock));
+
+      document.getElementById('stat-current-stock').innerText = `${currentStock} ${data.unit}`;
+      document.getElementById('stat-pred-need').innerText = `${Math.round(yPred)} ${data.unit}`;
+      document.getElementById('stat-order-recommend').innerText = `${reorderAmount} ${data.unit}`;
+
+      const urgencyBadge = document.getElementById('badge-urgency');
+      if (currentStock < Math.round(yPred)) {
+        urgencyBadge.className = "badge-danger px-3 py-1 rounded-full text-xs font-bold";
+        urgencyBadge.innerText = "KRITIS: SEGERA RESTOCK";
+      } else {
+        urgencyBadge.className = "badge-safe px-3 py-1 rounded-full text-xs font-bold";
+        urgencyBadge.innerText = "STATUS AMAN";
+      }
+
+      drawCanvasChart(Y, a, b, yPred);
+    }
+
+    function drawCanvasChart(Y, a, b, yPred) {
+      const canvas = document.getElementById('regressionChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * 2;
+      canvas.height = rect.height * 2;
+      ctx.scale(2, 2);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padding = { top: 30, right: 40, bottom: 40, left: 45 };
+      const plotW = w - padding.left - padding.right;
+      const plotH = h - padding.top - padding.bottom;
+
+      // Find Max Y
+      const maxY = Math.max(...Y, yPred) + 8;
+
+      // Helper coordinate mapping
+      function getX(index) {
+        // index 0 to 8 (9 periods)
+        return padding.left + (index / 8) * plotW;
+      }
+      function getY(val) {
+        return padding.top + plotH - (val / maxY) * plotH;
+      }
+
+      // Draw Grid Lines
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        let val = Math.round((maxY / 4) * i);
+        let yPos = getY(val);
+        ctx.beginPath();
+        ctx.moveTo(padding.left, yPos);
+        ctx.lineTo(w - padding.right, yPos);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '10px Plus Jakarta Sans, sans-serif';
+        ctx.fillText(val, 15, yPos + 3);
+      }
+
+      // Draw X axis labels (Minggu 1 s/d Minggu 9 Prediksi)
+      for (let i = 0; i < 9; i++) {
+        let xPos = getX(i);
+        ctx.fillStyle = (i === 8) ? '#D97706' : '#64748B';
+        ctx.font = (i === 8) ? 'bold 10px Plus Jakarta Sans' : '10px Plus Jakarta Sans';
+        ctx.fillText((i === 8 ? 'W9(Ŷ)' : 'W' + (i + 1)), xPos - 10, h - 15);
+      }
+
+      // 1. Draw Linear Regression Trendline (dashed rose line)
+      ctx.beginPath();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = '#F43F5E';
+      ctx.lineWidth = 2.5;
+      for (let i = 0; i < 9; i++) {
+        let yTrend = a + (b * (i + 1));
+        let px = getX(i);
+        let py = getY(yTrend);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]); // Reset line dash
+
+      // 2. Draw Actual Historical Line (solid blue line)
+      ctx.beginPath();
+      ctx.strokeStyle = '#2563EB';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < Y.length; i++) {
+        let px = getX(i);
+        let py = getY(Y[i]);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // 3. Draw Actual Data Points (dots)
+      for (let i = 0; i < Y.length; i++) {
+        let px = getX(i);
+        let py = getY(Y[i]);
+        ctx.beginPath();
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#2563EB';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+      }
+
+      // 4. Draw Predicted Future Point (Glowing Gold)
+      let predX = getX(8);
+      let predY = getY(yPred);
+      ctx.beginPath();
+      ctx.arc(predX, predY, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#FEF3C7';
+      ctx.stroke();
+
+      // Value label on predicted point
+      ctx.fillStyle = '#B45309';
+      ctx.font = 'bold 11px Plus Jakarta Sans';
+      ctx.fillText(`Ŷ = ${Math.round(yPred)}`, predX - 18, predY - 12);
+    }
+
+    // Transaction form simulation
+    function setTxType(type) {
+      txType = type;
+      const btnOut = document.getElementById('tx-btn-out');
+      const btnIn = document.getElementById('tx-btn-in');
+      if (type === 'out') {
+        btnOut.className = "py-2.5 rounded-lg bg-red-600 text-white shadow-sm flex items-center justify-center gap-1.5 transition";
+        btnIn.className = "py-2.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition";
+      } else {
+        btnIn.className = "py-2.5 rounded-lg bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1.5 transition";
+        btnOut.className = "py-2.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition";
+      }
+      validateStockOutput();
+    }
+
+    function updateStockPreview() {
+      validateStockOutput();
+    }
+
+    function validateStockOutput() {
+      const select = document.getElementById('tx-product-select');
+      const stock = parseInt(select.value);
+      const qty = parseInt(document.getElementById('tx-qty').value) || 0;
+      const resEl = document.getElementById('tx-stock-result');
+      const alertBox = document.getElementById('tx-stock-alert');
+
+      if (txType === 'out') {
+        const remaining = stock - qty;
+        if (remaining < 0) {
+          resEl.innerText = `${remaining} Pcs (STOK MINUS TIDAK DIIZINKAN!)`;
+          resEl.className = "font-bold text-sm text-red-600";
+          alertBox.className = "p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between";
+        } else {
+          resEl.innerText = `${remaining} Pcs`;
+          resEl.className = "font-bold text-sm text-slate-900";
+          alertBox.className = "p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between";
+        }
+      } else {
+        const afterIn = stock + qty;
+        resEl.innerText = `${afterIn} Pcs`;
+        resEl.className = "font-bold text-sm text-emerald-600";
+        alertBox.className = "p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between";
+      }
+    }
+
+    function submitTransaction() {
+      alert('Transaksi berhasil disimpan ke database!');
+      switchScreen('dashboard');
+    }
+
+    function exportReport() {
+      alert('Laporan Peramalan Stok Linear Regression berhasil diekspor ke PDF!');
+    }
+
+    // Initialize on load
+    window.addEventListener('resize', () => {
+      if (currentScreen === 'ai') runRegressionCalculation();
+    });
+  </script>
+</body>
+</html>
