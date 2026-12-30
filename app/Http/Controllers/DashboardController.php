@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\StockIn;
 use App\Models\StockOut;
 use App\Services\LinearRegressionService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -35,6 +36,28 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        // Data grafik tren mutasi stok 7 hari terakhir (Masuk vs Keluar)
+        $startDate = Carbon::now()->subDays(6)->startOfDay();
+        $insLast7Days = StockIn::where('date', '>=', $startDate->toDateString())->get();
+        $outsLast7Days = StockOut::where('date', '>=', $startDate->toDateString())->get();
+
+        $movementLabels = [];
+        $movementIns = [];
+        $movementOuts = [];
+
+        for ($i = 6; $i >= 0; $i--) {
+            $day = Carbon::now()->subDays($i);
+            $dayStr = $day->toDateString();
+
+            $movementLabels[] = $day->format('d M');
+            $movementIns[] = (int) $insLast7Days
+                ->filter(fn($item) => Carbon::parse($item->date)->toDateString() === $dayStr)
+                ->sum('quantity');
+            $movementOuts[] = (int) $outsLast7Days
+                ->filter(fn($item) => Carbon::parse($item->date)->toDateString() === $dayStr)
+                ->sum('quantity');
+        }
+
         // Highlight AI untuk 1 produk terlaris/kritis
         $highlightProduct = $criticalProducts->first() ?? Product::first();
         $aiHighlight = null;
@@ -50,7 +73,10 @@ class DashboardController extends Controller
             'recentOuts',
             'recentIns',
             'highlightProduct',
-            'aiHighlight'
+            'aiHighlight',
+            'movementLabels',
+            'movementIns',
+            'movementOuts'
         ));
     }
 }

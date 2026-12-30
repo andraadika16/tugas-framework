@@ -12,13 +12,17 @@
             <p class="text-xs text-slate-500">Kondisi persediaan barang & status peringatan sistem saat ini</p>
         </div>
         <div class="flex items-center gap-2">
+            @if(Auth::user()?->isAdmin() || Auth::user()?->isStaff())
             <a href="{{ route('transactions.index') }}" class="inline-flex items-center gap-1.5 bg-white border border-slate-300 text-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-slate-50 shadow-xs transition">
                 <span>+ Catat Transaksi</span>
             </a>
+            @endif
+            @if(Auth::user()?->isAdmin() || Auth::user()?->isOwner())
             <a href="{{ route('predictions.index') }}" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-md shadow-indigo-500/20 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 <span>Buka Prediksi AI</span>
             </a>
+            @endif
         </div>
     </div>
 
@@ -112,9 +116,15 @@
                                 <span class="badge-danger px-2 py-0.5 rounded-full text-[10px] font-bold">Kritis</span>
                             </td>
                             <td class="py-3 text-right">
+                                @if(Auth::user()?->isAdmin() || Auth::user()?->isOwner())
                                 <a href="{{ route('predictions.index', ['product_id' => $cp->id]) }}" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-2.5 py-1 rounded-lg text-xs transition inline-block">
                                     Prediksi Ŷ
                                 </a>
+                                @else
+                                <a href="{{ route('transactions.index') }}" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1 rounded-lg text-xs transition inline-block">
+                                    Catat Mutasi
+                                </a>
+                                @endif
                             </td>
                         </tr>
                         @empty
@@ -148,11 +158,13 @@
                 </div>
             </div>
 
+            @if(Auth::user()?->isAdmin() || Auth::user()?->isOwner())
             <div class="pt-5 border-t border-white/10">
                 <a href="{{ route('predictions.index', ['product_id' => $aiHighlight['product']['id']]) }}" class="w-full block text-center bg-white text-indigo-950 font-bold py-2.5 rounded-xl text-xs hover:bg-indigo-50 transition shadow-xs">
                     Buka Detail Prediksi & Grafik →
                 </a>
             </div>
+            @endif
         </div>
         @endif
     </div>
@@ -198,6 +210,80 @@
         </div>
     </div>
 
+    <!-- Grafik Ringkas Tren Stok Masuk vs Keluar 7 Hari Terakhir -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <h4 class="font-bold text-slate-900 text-sm">Tren Pergerakan Stok 7 Hari Terakhir</h4>
+                <p class="text-xs text-slate-500">Perbandingan total kuantitas barang masuk (restock) dan barang keluar (penjualan)</p>
+            </div>
+            <a href="{{ route('transactions.ledger') }}" class="text-xs font-semibold text-blue-600 hover:underline">
+                Buka Kartu Stok Lengkap →
+            </a>
+        </div>
+        <div class="relative w-full h-64 bg-slate-50/50 rounded-xl p-3 border border-slate-100">
+            <canvas id="dashboardMovementChart"></canvas>
+        </div>
+    </div>
+
 </div>
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('dashboardMovementChart')?.getContext('2d');
+        if (!ctx) return;
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: @json($movementLabels),
+                datasets: [
+                    {
+                        label: 'Barang Masuk (+)',
+                        data: @json($movementIns),
+                        backgroundColor: 'rgba(16, 185, 129, 0.85)',
+                        borderColor: '#059669',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                    },
+                    {
+                        label: 'Barang Keluar (-)',
+                        data: @json($movementOuts),
+                        backgroundColor: 'rgba(239, 68, 68, 0.85)',
+                        borderColor: '#DC2626',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' },
+                            usePointStyle: true,
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#F1F5F9' },
+                        ticks: { precision: 0, font: { family: 'Plus Jakarta Sans', size: 10 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Plus Jakarta Sans', size: 10 } }
+                    }
+                }
+            }
+        });
+    });
+</script>
 @endsection
 

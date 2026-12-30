@@ -6,9 +6,14 @@
 <div class="space-y-6">
 
     <!-- Header -->
-    <div>
-        <h2 class="text-2xl font-black text-slate-900 tracking-tight">Pencatatan Transaksi Keluar & Masuk</h2>
-        <p class="text-xs text-slate-500">Mutasi barang masuk dari pemasok (restock) dan barang keluar (penjualan/distribusi)</p>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Pencatatan Transaksi Keluar & Masuk</h2>
+            <p class="text-xs text-slate-500">Mutasi barang masuk dari pemasok (restock) dan barang keluar (penjualan/distribusi)</p>
+        </div>
+        <a href="{{ route('transactions.ledger') }}" class="inline-flex items-center gap-1.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition">
+            <span>📋 Buka Kartu Stok Lengkap →</span>
+        </a>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

@@ -71,6 +71,7 @@
                         <input type="checkbox" name="remember" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                         <span>Ingat saya</span>
                     </label>
+                    <a href="{{ route('register') }}" class="text-blue-600 hover:underline font-semibold">Belum punya akun? Daftar</a>
                 </div>
 
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-md shadow-blue-500/20">

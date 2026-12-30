@@ -65,10 +65,18 @@
         </div>
     </header>
 
-    <div class="flex-1 flex overflow-hidden">
+    <div class="flex-1 flex relative">
+        <!-- MOBILE BACKDROP -->
+        <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden md:hidden"></div>
+
         <!-- SIDEBAR -->
-        <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between hidden md:flex shrink-0">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 md:sticky md:top-[61px] md:h-[calc(100vh-61px)] w-64 bg-white border-r border-slate-200 flex-col justify-between hidden md:flex shrink-0 shadow-xl md:shadow-none">
             <div class="p-4 space-y-6">
+                <div class="flex items-center justify-between md:hidden pb-3 border-b border-slate-100">
+                    <span class="font-extrabold text-slate-900 text-sm">Navigasi Menu</span>
+                    <button type="button" onclick="toggleMobileSidebar(false)" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Tutup menu">✕</button>
+                </div>
+
                 <div>
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Menu Utama</p>
                     <nav class="space-y-1">
@@ -82,13 +90,21 @@
                             <span>Master Data Barang</span>
                         </a>
 
-                        <a href="{{ route('transactions.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ request()->routeIs('transactions.*') ? 'bg-blue-50 text-blue-600 border-r-4 border-blue-600' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                        @if(Auth::user()?->isAdmin() || Auth::user()?->isStaff())
+                        <a href="{{ route('transactions.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ request()->routeIs('transactions.index') ? 'bg-blue-50 text-blue-600 border-r-4 border-blue-600' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
                             <span>Mutasi Masuk & Keluar</span>
+                        </a>
+                        @endif
+
+                        <a href="{{ route('transactions.ledger') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition {{ request()->routeIs('transactions.ledger') ? 'bg-blue-50 text-blue-600 border-r-4 border-blue-600' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>Kartu Stok & Laporan</span>
                         </a>
                     </nav>
                 </div>
 
+                @if(Auth::user()?->isAdmin() || Auth::user()?->isOwner())
                 <div>
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Kecerdasan Buatan</p>
                     <nav class="space-y-1">
@@ -101,6 +117,7 @@
                         </a>
                     </nav>
                 </div>
+                @endif
             </div>
 
             <!-- Footer Badge -->
@@ -151,6 +168,29 @@
             @yield('content')
         </main>
     </div>
+
+    <script>
+        function toggleMobileSidebar(forceOpen) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('mobile-backdrop');
+            if (!sidebar || !backdrop) return;
+
+            const isHidden = sidebar.classList.contains('hidden');
+            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+
+            if (shouldOpen) {
+                sidebar.classList.remove('hidden');
+                sidebar.classList.add('flex');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('hidden');
+                sidebar.classList.remove('flex');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => toggleMobileSidebar());
+    </script>
 
     @yield('scripts')
 </body>

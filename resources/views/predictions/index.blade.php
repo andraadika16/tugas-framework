@@ -33,7 +33,7 @@
                 </select>
             </form>
 
-            @if($selectedProduct)
+            @if($selectedProduct && Auth::user()?->isAdmin())
             <form action="{{ route('predictions.generateHistory', $selectedProduct->id) }}" method="POST">
                 @csrf
                 <button type="submit" title="Generate ulang data penjualan untuk menguji kurva AI" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition border border-indigo-200">
@@ -179,9 +179,11 @@
 
             <!-- Action Buttons -->
             <div class="space-y-2 pt-4 border-t border-slate-100">
+                @if(Auth::user()?->isAdmin())
                 <a href="{{ route('transactions.index') }}" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-md shadow-blue-500/20">
                     + Buat Transaksi Restock Sekarang
                 </a>
+                @endif
                 <button onclick="window.print()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 rounded-xl text-xs transition">
                     Cetak Lembar Laporan Prediksi
                 </button>
@@ -192,6 +194,73 @@
     @else
     <div class="bg-white p-8 rounded-3xl border border-slate-200 text-center text-slate-500 text-xs">
         Silakan pilih produk untuk memulai analisis peramalan Linear Regression.
+    </div>
+    @endif
+
+    @if(isset($allPredictions) && $allPredictions->isNotEmpty())
+    <!-- Tabel Ringkasan Prediksi Seluruh Produk Sekaligus -->
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h4 class="font-bold text-slate-900 text-sm">Ringkasan Proyeksi AI Seluruh Produk ({{ $periods }} Minggu)</h4>
+                <p class="text-xs text-slate-500">Perbandingan kebutuhan stok &amp; prioritas belanja seluruh katalog dalam satu layar</p>
+            </div>
+            <a href="{{ route('predictions.export', ['periods' => $periods]) }}" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-emerald-200 transition">
+                <span>↓ Ekspor Ringkasan AI (CSV/Excel)</span>
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] border-b border-slate-200">
+                    <tr>
+                        <th class="py-3 px-3 font-semibold">Produk &amp; SKU</th>
+                        <th class="py-3 px-3 text-center font-semibold">Stok Riil</th>
+                        <th class="py-3 px-3 font-semibold">Formula Regresi</th>
+                        <th class="py-3 px-3 text-center font-semibold">Akurasi R²</th>
+                        <th class="py-3 px-3 text-center font-semibold">Prediksi (Ŷ)</th>
+                        <th class="py-3 px-3 text-center font-semibold">Saran Order</th>
+                        <th class="py-3 px-3 text-center font-semibold">Status</th>
+                        <th class="py-3 px-3 text-right font-semibold">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                    @foreach($allPredictions as $item)
+                    <tr class="hover:bg-slate-50 {{ $selectedProduct && $selectedProduct->id == $item['product']['id'] ? 'bg-indigo-50/40' : '' }}">
+                        <td class="py-3 px-3">
+                            <div class="font-bold text-slate-900">{{ $item['product']['name'] }}</div>
+                            <span class="text-[10px] text-slate-400 font-mono">{{ $item['product']['sku'] }}</span>
+                        </td>
+                        <td class="py-3 px-3 text-center font-bold">
+                            {{ $item['product']['current_stock'] }} {{ $item['product']['unit'] }}
+                        </td>
+                        <td class="py-3 px-3 font-mono text-indigo-700 font-semibold">
+                            {{ $item['coefficients']['formula'] }}
+                        </td>
+                        <td class="py-3 px-3 text-center font-bold text-emerald-600">
+                            {{ $item['metrics']['r2_percentage'] }}%
+                        </td>
+                        <td class="py-3 px-3 text-center font-bold text-blue-600">
+                            {{ $item['future_prediction']['predicted_quantity'] }} {{ $item['product']['unit'] }}
+                        </td>
+                        <td class="py-3 px-3 text-center font-black text-indigo-700">
+                            {{ $item['decision']['recommended_order_qty'] }} {{ $item['product']['unit'] }}
+                        </td>
+                        <td class="py-3 px-3 text-center">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold {{ $item['decision']['urgency_status'] === 'danger' ? 'badge-danger' : ($item['decision']['urgency_status'] === 'warning' ? 'badge-warning' : 'badge-safe') }}">
+                                {{ $item['decision']['urgency_label'] }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-right">
+                            <a href="{{ route('predictions.index', ['product_id' => $item['product']['id'], 'periods' => $periods]) }}" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold px-2.5 py-1 rounded-lg text-xs transition inline-block">
+                                Lihat Grafik
+                            </a>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
     @endif
 

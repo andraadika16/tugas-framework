@@ -96,5 +96,52 @@ class ProductController extends Controller
 
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus dari sistem.');
     }
+
+    public function exportCsv()
+    {
+        $products = Product::with(['category', 'supplier'])->orderBy('name', 'asc')->get();
+        $filename = 'katalog_produk_inventaris_' . date('Ymd_His') . '.csv';
+
+        return response()->streamDownload(function () use ($products) {
+            $handle = fopen('php://output', 'w');
+            fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+            fputcsv($handle, [
+                'SKU',
+                'Nama Produk',
+                'Kategori',
+                'Pemasok',
+                'Harga Beli (HPP)',
+                'Harga Jual',
+                'Stok Fisik',
+                'Satuan',
+                'Safety Stock',
+                'Lead Time (Hari)',
+                'Valuasi Stok (Rp)',
+                'Status Stok',
+            ]);
+
+            foreach ($products as $p) {
+                fputcsv($handle, [
+                    $p->sku,
+                    $p->name,
+                    $p->category->name ?? '-',
+                    $p->supplier->name ?? '-',
+                    $p->purchase_price,
+                    $p->selling_price,
+                    $p->stock,
+                    $p->unit,
+                    $p->safety_stock,
+                    $p->lead_time_days,
+                    $p->stock_value,
+                    $p->stock_status_label,
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
 }
 

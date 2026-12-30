@@ -104,5 +104,130 @@ class StockTransactionController extends Controller
 
         return redirect()->route('transactions.index')->with('success', 'Transaksi pengeluaran barang berhasil dicatat. Stok barang diperbarui.');
     }
+
+    public function ledger(Request $request)
+    {
+        $products = Product::orderBy('name', 'asc')->get();
+        $ledgerEntries = $this->buildLedgerEntries($request);
+
+        $totalIn = $ledgerEntries->where('type', 'in')->sum('quantity');
+        $totalOut = $ledgerEntries->where('type', 'out')->sum('quantity');
+
+        return view('transactions.ledger', compact('products', 'ledgerEntries', 'totalIn', 'totalOut'));
+    }
+
+    public function exportLedgerCsv(Request $request)
+    {
+        $ledgerEntries = $this->buildLedgerEntries($request);
+        $filename = 'kartu_stok_mutasi_' . date('Ymd_His') . '.csv';
+
+        return response()->streamDownload(function () use ($ledgerEntries) {
+            $handle = fopen('php://output', 'w');
+            fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+            fputcsv($handle, [
+                'Tanggal',
+                'Jenis Mutasi',
+                'No. Referensi',
+                'SKU',
+                'Nama Produk',
+                'Kuantitas',
+                'Satuan',
+                'Harga Satuan (Rp)',
+                'Total Nilai (Rp)',
+                'Pihak Terkait / Pemasok',
+                'Petugas',
+                'Catatan',
+            ]);
+
+            foreach ($ledgerEntries as $entry) {
+                fputcsv($handle, [
+                    $entry['date'],
+                    $entry['type'] === 'in' ? 'Barang Masuk (+)' : 'Barang Keluar (-)',
+                    $entry['reference_no'],
+                    $entry['sku'],
+                    $entry['product_name'],
+                    $entry['type'] === 'in' ? $entry['quantity'] : -$entry['quantity'],
+                    $entry['unit'],
+                    $entry['unit_price'],
+                    $entry['total_value'],
+                    $entry['partner'],
+                    $entry['user_name'],
+                    $entry['notes'],
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    /**
+     * Susun gabungan data kartu stok (barang masuk & keluar) secara kronologis.
+     */
+    protected function buildLedgerEntries(Request $request)
+    {
+        $productId = $request->input('product_id');
+        $type = $request->input('type', 'all');
+        $dateFrom = $request->input('date_from');
+        $dateTo = $request->input('date_to');
+
+        $entries = collect();
+
+        if ($type === 'all' || $type === 'in') {
+            $inQuery = StockIn::with(['product', 'supplier', 'user']);
+            if ($productId) $inQuery->where('product_id', $productId);
+            if ($dateFrom) $inQuery->whereDate('date', '>=', $dateFrom);
+            if ($dateTo) $inQuery->whereDate('date', '<=', $dateTo);
+
+            foreach ($inQuery->get() as $in) {
+                $entries->push([
+                    'id' => 'IN-' . $in->id,
+                    'date' => \Carbon\Carbon::parse($in->date)->format('Y-m-d'),
+                    'sort_key' => \Carbon\Carbon::parse($in->date)->timestamp . '_' . str_pad((string) $in->id, 8, '0', STR_PAD_LEFT),
+                    'type' => 'in',
+                    'reference_no' => $in->reference_no ?? '-',
+                    'sku' => $in->product->sku ?? '-',
+                    'product_name' => $in->product->name ?? '-',
+                    'quantity' => (int) $in->quantity,
+                    'unit' => $in->product->unit ?? 'Pcs',
+                    'unit_price' => (float) $in->purchase_price,
+                    'total_value' => (float) ($in->quantity * $in->purchase_price),
+                    'partner' => $in->supplier->name ?? 'Pemasok Umum',
+                    'user_name' => $in->user->name ?? '-',
+                    'notes' => $in->notes ?? '-',
+                ]);
+            }
+        }
+
+        if ($type === 'all' || $type === 'out') {
+            $outQuery = StockOut::with(['product', 'user']);
+            if ($productId) $outQuery->where('product_id', $productId);
+            if ($dateFrom) $outQuery->whereDate('date', '>=', $dateFrom);
+            if ($dateTo) $outQuery->whereDate('date', '<=', $dateTo);
+
+            foreach ($outQuery->get() as $out) {
+                $entries->push([
+                    'id' => 'OUT-' . $out->id,
+                    'date' => \Carbon\Carbon::parse($out->date)->format('Y-m-d'),
+                    'sort_key' => \Carbon\Carbon::parse($out->date)->timestamp . '_' . str_pad((string) $out->id, 8, '0', STR_PAD_LEFT),
+                    'type' => 'out',
+                    'reference_no' => $out->reference_no ?? '-',
+                    'sku' => $out->product->sku ?? '-',
+                    'product_name' => $out->product->name ?? '-',
+                    'quantity' => (int) $out->quantity,
+                    'unit' => $out->product->unit ?? 'Pcs',
+                    'unit_price' => (float) $out->selling_price,
+                    'total_value' => (float) ($out->quantity * $out->selling_price),
+                    'partner' => 'Penjualan / Distribusi',
+                    'user_name' => $out->user->name ?? '-',
+                    'notes' => $out->notes ?? '-',
+                ]);
+            }
+        }
+
+        return $entries->sortByDesc('sort_key')->values();
+    }
 }
 
